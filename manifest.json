@@ -1,0 +1,19 @@
+{
+  "name": "Interview Practice Coach",
+  "short_name": "Interview",
+  "description": "Voice-powered interview practice for L&D and Instructional Design roles",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f0e17",
+  "theme_color": "#4361ee",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

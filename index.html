@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4361ee">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Interview Practice Coach</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Start Screen ── -->
+  <div id="screen-start" class="screen active">
+    <h1 class="app-title">Interview<br>Practice<br>Coach</h1>
+    <p class="app-sub">Voice-powered practice for L&amp;D and Instructional Design interviews</p>
+    <button id="btn-start" class="btn-primary big">Start Practice</button>
+    <button id="btn-settings" class="btn-secondary">Settings</button>
+    <div id="session-count"></div>
+  </div>
+
+  <!-- ── Settings Panel ── -->
+  <div id="panel-settings" class="panel hidden">
+    <div class="panel-inner">
+      <h2>Settings</h2>
+
+      <div class="setting-row">
+        <label for="voice-speed">Voice Speed</label>
+        <input type="range" id="voice-speed" min="0.7" max="1.4" step="0.1" value="1.0">
+        <span id="voice-speed-val">1.0x</span>
+      </div>
+
+      <div class="setting-row">
+        <label for="voice-select">Voice</label>
+        <select id="voice-select"></select>
+      </div>
+
+      <div class="setting-row">
+        <label>
+          <input type="checkbox" id="ai-feedback-enabled">
+          Enable AI feedback after each session
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <label for="openai-key">OpenAI API Key (optional)</label>
+        <input type="password" id="openai-key" placeholder="sk-…" autocomplete="off">
+        <p class="hint">Stored only in your browser. Used to get per-answer coaching after sessions.</p>
+      </div>
+
+      <button id="btn-settings-save" class="btn-primary">Save</button>
+      <button id="btn-settings-close" class="btn-secondary">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ── Session Screen ── -->
+  <div id="screen-session" class="screen">
+    <div class="sess-header">
+      <div id="question-progress">Question <span id="q-current">1</span> of <span id="q-total">10</span></div>
+      <div id="category-label" class="cat-label"></div>
+    </div>
+
+    <div class="sess-body">
+      <div id="question-text" class=""></div>
+
+      <div class="state-wrap">
+        <div id="state-icon" class="state-icon">●</div>
+        <div id="state-label" class="">Preparing…</div>
+      </div>
+
+      <div id="transcript-preview"></div>
+    </div>
+
+    <div class="sess-controls">
+      <button id="btn-pause"       class="btn-ctrl">Pause</button>
+      <button id="btn-end-session" class="btn-ctrl btn-end">End Session</button>
+    </div>
+
+    <div class="cmd-hint">
+      Say: "next question" · "repeat question" · "restart answer" · "pause" · "end session"
+    </div>
+  </div>
+
+  <!-- ── Results Screen ── -->
+  <div id="screen-results" class="screen">
+    <div class="results-hdr">
+      <h2>Session Complete</h2>
+      <div id="results-date"></div>
+    </div>
+
+    <div id="results-content"></div>
+
+    <div class="results-actions">
+      <button id="btn-ai-feedback" class="btn-primary hidden">Get AI Coaching</button>
+      <div id="ai-feedback-content" class="hidden"></div>
+      <button id="btn-new-session"    class="btn-primary">New Session</button>
+      <button id="btn-view-history"   class="btn-secondary">Session History</button>
+    </div>
+  </div>
+
+  <!-- ── History Screen ── -->
+  <div id="screen-history" class="screen">
+    <div class="history-hdr">
+      <h2>Session History</h2>
+      <button id="btn-back-from-history" class="btn-back">← Back</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="feedback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
